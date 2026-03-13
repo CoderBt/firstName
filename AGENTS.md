@@ -37,6 +37,10 @@ This project **requires macOS with Xcode installed**. It cannot be built, run, o
 - Linting with clang (UIKit headers missing)
 - Any compilation or syntax checking (Apple SDK headers unavailable)
 
+### HBuilderX on Linux
+
+HBuilderX v4.87 (both stable and alpha) has a **Qt library packaging bug** that prevents GUI display on Linux. The bundled `libQt5Core.so.5` provides up to `Qt_5.12`, but the xcb/dxcb platform plugins depend on `libQt5XcbQpa.so.5` which requires `Qt_5.15`. This causes the application to fall back to the `offscreen` platform plugin (no visible window). Replacing the bundled Qt5Core with system Qt 5.15 causes a segfault due to ABI incompatibility with the main binary. This is not fixable without a corrected HBuilderX build from DCloud.
+
 ### Dependencies
 
 This project has **zero external dependencies**. No package managers (CocoaPods, Carthage, SPM, npm, etc.) are configured.
